@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名单.txt</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  body.roster { background: #050505; color: #b9b9b9; font: 13px/1.9 "宋体", SimSun, monospace; }
+  .roster-win {
+    max-width: 780px; margin: 24px auto 40px; background: #0b0707;
+    border: 1px solid #2a0a0a; box-shadow: 0 0 40px rgba(120,0,0,.25);
+  }
+  .roster-bar {
+    background: #120606; border-bottom: 1px solid #2a0a0a;
+    padding: 6px 10px; color: #c88484; letter-spacing: .12em; display: flex; justify-content: space-between;
+  }
+  .roster-path { padding: 6px 10px; border-bottom: 1px solid #1b0a0a; color: #7a5a5a; font-size: 12px; }
+  .roster-tbl { width: 100%; border-collapse: collapse; }
+  .roster-tbl th {
+    text-align: left; font-weight: normal; color: #8a2a2a; padding: 6px 10px;
+    border-bottom: 1px solid #2a0a0a; background: #0f0808;
+  }
+  .roster-tbl td { padding: 4px 10px; border-bottom: 1px solid #150808; color: #a88a8a; }
+  .roster-tbl tr:hover td { background: #170808; color: #d6b6b6; }
+  .roster-tbl td:nth-child(2) { color: #7a2a2a; }
+  .roster-tbl tr.moving td:nth-child(2) { color: #d12a2a; }
+
+  .roster-foot { padding: 8px 10px; color: #5c1414; font-size: 12px; display: flex; justify-content: space-between; }
+  .roster-back {
+    position: fixed; right: 16px; bottom: 16px; padding: 7px 14px;
+    background: #120303; border: 1px solid #3a1010; color: #c84747; text-decoration: none; font-size: 13px;
+  }
+  .roster-back:hover { background: #1d0606; }
+  .roster-action { padding: 0 10px 14px; }
+  .help-btn {
+    display: inline-block; padding: 6px 18px; background: #1a0404;
+    border: 1px solid #5a1414; color: #d94a4a; text-decoration: none;
+    font: 13px/1.6 "Microsoft YaHei", "微软雅黑", sans-serif; letter-spacing: .12em;
+  }
+  .help-btn:hover { background: #260707; color: #ff6b6b; }
+</style>
+</head>
+<body class="roster">
+  <div class="roster-win">
+    <div class="roster-bar"><span>名单.txt</span><span>_ &#9744; &#10005;</span></div>
+    <div class="roster-path">C:\Users\神秘人\Desktop\名单.txt</div>
+    <table class="roster-tbl">
+      <thead><tr><th style="width:40%">姓名</th><th style="width:22%">状态</th><th>记录时间</th></tr></thead>
+      <tbody>
+          <tr><td>张兰花</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>罗奶平</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>何小军</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>卢刚情</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>赵梦文</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>卢轩</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>武革</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>贺军建</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>彭怡</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>郭晓玉</td><td>已回来</td><td>2026-12-04 3:14</td></tr>
+          <tr><td>郑秀凤</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>莫淡强</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>吴怡家</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>莫红</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>黄红</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>曹国庆</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>李江</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>陈志强</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>郭杨</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>范小春</td><td>已回来</td><td>2026-12-05 3:14</td></tr>
+          <tr><td>曹建伟</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>刘秀英</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>尹刚</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>曾细情</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>郭桂香</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>董华</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>王浩</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>唐永杰</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>苗浩明</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>汤丽</td><td>已回来</td><td>2026-12-06 3:14</td></tr>
+          <tr><td>何香梅</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>范然刚</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>龙杰秀</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>苏国国</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>石英</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>黄相情</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>苏舟</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>曹兰英</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>霍艳梅</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>周运年</td><td>已回来</td><td>2026-12-07 3:14</td></tr>
+          <tr><td>曾细</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>方华</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>李华</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>付华雨</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>谭福</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>徐新</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>胡国德</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>孙洪九</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>翁家国</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>霍兰静</td><td>已回来</td><td>2026-12-08 3:14</td></tr>
+          <tr><td>何君梅</td><td>已回来</td><td>2026-12-09 3:14</td></tr>
+          <tr class="moving"><td>林晚</td><td>正在回来</td><td>2026-12-09 3:14</td></tr>
+          <tr class="moving"><td>林晓东</td><td>正在回来</td><td>2026-12-09 3:14</td></tr>
+      </tbody>
+    </table>
+    <div class="roster-foot"><span>共 53 条记录</span><span>已回来 51 条　正在回来 2 条</span></div>
+    <div class="roster-action">
+      <a class="help-btn" href="notice.html">我要帮忙</a>
+    </div>
+  </div>
+  <a class="roster-back" href="../index.html">&#8592; 返回</a>
+</body>
+</html>

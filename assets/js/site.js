@@ -43,42 +43,140 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ===== 15 秒后模拟 QQ 消息弹窗 =====
+  // ===== 右上角登录状态 =====
+  // 每次打开/刷新页面都视为退出状态：读取后立即清除本地登录记录
+  function currentUser() {
+    var u = null;
+    try {
+      u = JSON.parse(sessionStorage.getItem('bdtb_user') || 'null');
+      sessionStorage.removeItem('bdtb_user');
+      localStorage.removeItem('bdtb_user');
+    } catch (e) { u = null; }
+    return u;
+  }
+  (function () {
+    var bar = document.querySelector('.topbar');
+    var u = currentUser();
+    if (bar && u && u.username) {
+      bar.innerHTML = '<a href="javascript:void(0)">' + u.username + '</a>' +
+        '<a href="javascript:void(0)" id="logout-link">退出</a>';
+      var out = document.getElementById('logout-link');
+      if (out) {
+        out.addEventListener('click', function () {
+          try { sessionStorage.removeItem('bdtb_user'); localStorage.removeItem('bdtb_user'); } catch (e) {}
+          window.location.reload();
+        });
+      }
+    }
+
+    // 神秘人登录 → 恐怖配色，并把帖子标题依次替换
+    if (u && u.username === '神秘人') {
+      document.body.classList.add('mystery');
+
+      var titles = ['你来了？', '你找到方法了？', '你想拯救他们吗？', '你可以吗？', '你可以吗？', '你可以吗？', '名单.txt'];
+      document.body.setAttribute('data-mystery', '1');
+      var cells = document.querySelectorAll('.tbl .title a');
+      for (var i = 0; i < titles.length && i < cells.length; i++) {
+        cells[i].textContent = titles[i];
+        cells[i].classList.add('mystery-link');
+      }
+
+      // 除了「名单.txt」，其余帖子不可进入
+      for (var j = 0; j < cells.length; j++) {
+        var isFile = cells[j].textContent.indexOf('名单.txt') === 0;
+        if (isFile) {
+          cells[j].setAttribute('href', 'roster.txt.html');
+        }
+        if (!isFile) {
+          cells[j].removeAttribute('href');
+          cells[j].style.cursor = 'default';
+          cells[j].addEventListener('click', function (e) { e.preventDefault(); });
+        }
+      }
+
+      // 删除第 8 行及之后的剩余帖子
+      var rowsAll = document.querySelectorAll('.tbl tbody tr');
+      for (var k = rowsAll.length - 1; k >= titles.length; k--) {
+        rowsAll[k].parentNode.removeChild(rowsAll[k]);
+      }
+
+      // 点击/回复/作者/最后回复四列留空
+      var rows = document.querySelectorAll('.tbl tbody tr');
+      for (var r = 0; r < rows.length; r++) {
+        var tds = rows[r].children;
+        [0, 1, 3, 4].forEach(function (idx) {
+          if (tds[idx]) { tds[idx].textContent = ''; }
+        });
+      }
+
+      // 神秘人视角：彻底移除通知弹窗及其交互层
+      ['qq-toast', 'qq-choice', 'qq-ping', 'cmd-win', 'alert-win', 'blackout'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.parentNode) { el.parentNode.removeChild(el); }
+      });
+    }
+  })();
+
+  // ===== 消息弹窗：未登录 5s 收「今天几号？」，再过 10s 起反复收到「你在吗？」 =====
   (function () {
     var toast = document.getElementById('qq-toast');
     if (!toast) { return; }
+    var user = currentUser();
+    if (user && user.username) { return; }   // 已登录：不再推送任何消息
+    if (document.body.classList.contains('mystery')) { return; }
+    var pinged = false;
+    try { pinged = sessionStorage.getItem('bdtb_ping') === '1'; } catch (e) {}
+    if (pinged) { return; }                  // 已经 ping 过：本次会话不再提示
+
     var msgEl = document.getElementById('qq-msg');
     var timeEl = document.getElementById('qq-time');
     var replyBtn = document.getElementById('qq-reply');
     var closeBtn = toast.querySelector('.qq-close');
     var choice = document.getElementById('qq-choice');
-    var blackout = document.getElementById('blackout');
     var timers = [];
-    var lines = ['[自动回复]今天几号？'];
+    var firstLine = '[自动回复]今天几号？';
+    var repeatLine = '[自动回复]你在吗？';
+    var repeatTimer = null;
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function clock() {
       var d = new Date();
       return pad(d.getHours()) + ':' + pad(d.getMinutes());
     }
-    function today() {
-      var d = new Date();
-      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    function hasPinged() {
+      try { return sessionStorage.getItem('bdtb_ping') === '1'; } catch (e) { return false; }
     }
-    function showLine(i) {
-      msgEl.textContent = lines[i];
+    function stopLoop() {
+      if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = null; }
+      timers.forEach(clearTimeout);
+      toast.classList.remove('show');
+    }
+    function push(text) {
+      if (hasPinged()) { stopLoop(); return; }   // 已经 ping 过：停下并收起
+      msgEl.textContent = text;
       timeEl.textContent = clock();
-      if (replyBtn) { replyBtn.hidden = (i !== 0); }
-      // 每条消息都重新播放一次滑入动画
       toast.classList.remove('show');
       void toast.offsetWidth;
       toast.classList.add('show');
     }
-    timers.push(setTimeout(function () { showLine(0); }, 5000));
+    function showFirst() {
+      push(firstLine);
+      if (replyBtn) { replyBtn.hidden = false; }
+      // 收到「今天几号？」10 秒后开始循环推送「你在吗？」
+      timers.push(setTimeout(function () {
+        if (repeatTimer) { return; }
+        repeatTimer = setInterval(function () {
+          if (hasPinged()) { stopLoop(); return; }
+          if (replyBtn) { replyBtn.hidden = false; }
+          push(repeatLine);
+        }, 8000);
+      }, 10000));
+    }
+    timers.push(setTimeout(showFirst, 5000));
 
+    // 关掉后不再计时，但循环一旦开始就会继续推送（叉掉也会一直问）
     closeBtn.addEventListener('click', function () {
       toast.classList.remove('show');
-      timers.forEach(clearTimeout);
     });
 
     if (replyBtn && choice) {
@@ -89,7 +187,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.target.hasAttribute('data-close')) { choice.hidden = true; }
       });
     }
-
   })();
 
   // ===== 回复 → 第一层选择 → 第二层 ping 选择 =====
@@ -178,6 +275,13 @@ document.addEventListener('DOMContentLoaded', function () {
           }, 2100));
           timers.push(setTimeout(function () {
             cmdWin.hidden = true;
+            try { sessionStorage.setItem('bdtb_ping', '1'); } catch (e) {}
+            document.body.setAttribute('data-pinged', '1');
+            // 移除整块通知与选择层，之后不会再出现
+            ['qq-toast', 'qq-choice', 'qq-ping'].forEach(function (id) {
+              var el = document.getElementById(id);
+              if (el && el.parentNode) { el.parentNode.removeChild(el); }
+            });
             blackoutFor(3000);
           }, 3300));
         });

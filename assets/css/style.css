@@ -195,6 +195,126 @@ img { border: 0; }
 .reply-actions { margin-top: 8px; display: flex; align-items: center; gap: 12px; }
 .reply-actions .hint { color: #555; }
 
+
+
+/* ===== 登录 / 注册（沿用贴吧原样式体系） ===== */
+.auth-main { margin-top: 10px; }
+.auth-panel { width: 690px; }
+.auth-tbl { width: 100%; border-collapse: collapse; }
+.auth-tbl th {
+  width: 92px; text-align: right; padding: 7px 8px 7px 0;
+  font-weight: normal; color: var(--text); vertical-align: top;
+}
+.auth-tbl td { padding: 5px 0; }
+.auth-tbl input[type="text"],
+.auth-tbl input[type="password"],
+.auth-tbl input[type="email"] {
+  width: 260px; height: 22px; padding: 0 6px;
+  border: 1px solid #7f9db9; background: #fff; color: var(--text);
+  font: 12px/20px "宋体", SimSun; outline: none;
+}
+.auth-tbl input:focus { border-color: var(--blue); }
+.auth-tbl .tip { color: #c00; margin-left: 8px; }
+.auth-tbl .tip:empty { display: none; }
+.auth-tbl .note { color: #777; margin-left: 8px; }
+.auth-btn {
+  height: 24px; padding: 0 22px; border: 1px solid #7f9db9; background: #f4f4f4;
+  color: var(--text); font: 12px/22px "宋体", SimSun; cursor: pointer;
+}
+.auth-btn:hover { background: #eaeaea; }
+.auth-btn:disabled { color: #999; cursor: not-allowed; }
+.auth-cap {
+  display: inline-block; width: 96px; height: 22px; margin-left: 6px; vertical-align: middle;
+  border: 1px solid #7f9db9; background: #f2f7fd; color: var(--blue);
+  font: italic bold 15px/20px "宋体", SimSun; letter-spacing: 3px; text-align: center;
+  cursor: pointer; user-select: none;
+}
+.auth-err {
+  border: 1px solid #f0c0c0; background: #fff6f6; color: #c00;
+  padding: 5px 8px; margin: 0 0 10px;
+}
+.auth-err[hidden] { display: none; }
+.auth-bar {
+  background: var(--band); border: 1px solid var(--border); border-bottom: 0;
+  padding: 5px 10px; font-weight: bold;
+}
+.auth-foot { padding: 10px 0 4px; }
+.auth-foot a { margin-left: 6px; }
+
+
+/* ===== 神秘人登录后的恐怖模式 ===== */
+body.mystery {
+  background: #050505 !important;
+  color: #b9b9b9;
+  filter: contrast(1.05);
+  animation: mysteryPulse 9s ease-in-out infinite;
+}
+@keyframes mysteryPulse {
+  0%, 100% { background-color: #050505; }
+  50% { background-color: #0b0303; }
+}
+body.mystery .wrap { filter: none; }
+body.mystery .topbar a { color: #8b1c1c; }
+body.mystery .logo img { filter: grayscale(1) contrast(1.4) brightness(.55); }
+body.mystery .logo .mark { color: #d12a2a !important; text-shadow: 0 0 8px rgba(255,0,0,.55); }
+body.mystery .mainnav a { color: #7d1414; }
+body.mystery .mainnav a.cur { color: #ff2b2b; }
+body.mystery .searchline input[type="text"] {
+  background: #0d0d0d; border-color: #3a1010; color: #c9a6a6;
+}
+body.mystery .btn, body.mystery .btn-link {
+  background: #140808; border-color: #3a1010; color: #c9a6a6;
+}
+body.mystery .crumb, body.mystery .crumb .path a { color: #8a6b6b; }
+body.mystery .navbar { background: #1a0202 !important; }
+body.mystery .navbar a { color: #ff5a5a; }
+body.mystery .tbl th { background: #120606; color: #c88484; border-bottom-color: #2c0a0a; }
+body.mystery .tbl td { border-bottom-color: #1b0a0a; color: #a88a8a; }
+body.mystery .tbl tbody tr:nth-child(odd) { background: #070707; }
+body.mystery .tbl tbody tr:nth-child(even) { background: #110808; }
+body.mystery .tbl tbody tr:hover { background: #1c0808; }
+body.mystery .tbl .title a { color: #b34040; }
+body.mystery .tbl .badge { color: #ff2b2b; }
+body.mystery .tbl .author, body.mystery .tbl .last, body.mystery .tbl .num { color: #7a5a5a; }
+body.mystery .sbox { background: #0a0505; border-color: #2a0a0a; }
+body.mystery .sbox-hd { background: #120606; border-bottom-color: #2a0a0a; color: #c88484; }
+body.mystery .sbox-bd a { color: #a33; }
+body.mystery .pager a, body.mystery .pager .cur { color: #8b6b6b; }
+body.mystery .modes label { color: #8b6b6b; }
+
+body.mystery .tbl .title a.mystery-link { color: #ff3b3b !important; text-shadow: 0 0 6px rgba(255,0,0,.45); }
+body.mystery .tbl .title a.mystery-link:hover { color: #ff8a8a !important; }
+
+
+/* ===== 悉知页专属提示 ===== */
+.know-toast {
+  position: fixed; left: 50%; top: 10px; z-index: 905;
+  width: 92vw; max-width: 380px;
+  background: rgba(8,8,8,.94);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid #3a1010; border-radius: 16px; overflow: hidden;
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  transform: translate(-50%, -140%); opacity: 0;
+  transition: transform .45s cubic-bezier(.32,.72,.28,1), opacity .35s ease;
+  pointer-events: none; color: #d7d7d7;
+}
+.know-toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.know-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px 4px; }
+.know-avatar {
+  width: 30px; height: 30px; border-radius: 8px; flex: none;
+  background: #2a0606; color: #ff3b3b; border: 1px solid #5a1414;
+  font: bold 14px/28px "SimSun", serif; text-align: center;
+}
+.know-who { flex: 1; font-size: 13px; color: #b9b9b9; letter-spacing: .18em; }
+.know-close {
+  background: rgba(255,255,255,.08); border: 0; color: #aaa;
+  width: 22px; height: 22px; border-radius: 50%; font-size: 13px; line-height: 1;
+  cursor: pointer; padding: 0;
+}
+.know-body { padding: 2px 14px 13px; }
+.know-line { font-size: 15px; color: #e2e2e2; letter-spacing: .1em; }
+.know-line.dim { margin-top: 4px; font-size: 13px; color: #8a2a2a; }
+
 /* ===== 投诉弹窗 ===== */
 .qq-toast {
   position: fixed; left: 50%; top: 10px; z-index: 900;

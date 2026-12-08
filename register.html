@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注册</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><a href="login.html">登录</a><a href="register.html">注册</a></div>
+    <div class="hd">
+      <div class="hd-top">
+        <div class="logo"><img src="assets/img/baidu-logo.jpg" alt="示例"><span class="mark blue" style="color:#ff0000;position:relative;top:-3px">贴吧</span></div>
+        <nav class="mainnav"><a href="index.html">新闻</a><a href="index.html">网页</a><a href="index.html">贴吧</a><a href="javascript:void(0)">知道</a><a href="javascript:void(0)">MP3</a><a href="javascript:void(0)">图片</a><a href="javascript:void(0)">视频</a><a href="javascript:void(0)">百科</a></nav>
+      </div>
+      <div class="searchline">
+        <input type="text" name="kw" value="北昌锟斤拷学院" autocomplete="off">
+        <button class="btn" type="button">百度一下</button>
+        <a class="more" href="javascript:void(0)">吧内搜索</a><span class="pipe">|</span>
+        <a class="more" href="javascript:void(0)">帮助</a>
+      </div>
+    </div>
+
+    <div class="crumb">
+      <div class="path"><a href="index.html">百渡贴吧</a> &gt; <a href="index.html">用户中心</a> &gt; 注册</div>
+      <div class="owner">吧主：<a href="javascript:void(0)">Ry4nnnnn</a></div>
+    </div>
+
+    <div class="navbar">
+      <a href="javascript:void(0)">贴吧公告</a><span class="sep">|</span>
+      <a href="javascript:void(0)">申请吧主</a><span class="sep">|</span>
+      <a href="javascript:void(0)">贴吧投诉</a>
+    </div>
+
+    <div class="main auth-main">
+      <div class="col-main auth-panel">
+        <div class="auth-bar">注册百渡贴吧</div>
+        <table class="auth-tbl" cellspacing="0" cellpadding="0">
+          <tr>
+            <td colspan="2">
+              <div class="auth-err" id="auth-err" hidden></div>
+            </td>
+          </tr>
+        </table>
+        <form id="register-form" novalidate>
+          <table class="auth-tbl" cellspacing="0" cellpadding="0">
+            <tr>
+              <th>用户名：</th>
+              <td>
+                <input type="text" id="username" name="username" autocomplete="username">
+                <span class="note">3-16 位中英文或数字</span>
+                <span class="tip" id="tip-username"></span>
+              </td>
+            </tr>
+            <tr>
+              <th>邮箱：</th>
+              <td>
+                <input type="email" id="email" name="email" autocomplete="email">
+                <span class="note">用于找回密码</span>
+                <span class="tip" id="tip-email"></span>
+              </td>
+            </tr>
+            <tr>
+              <th>密码：</th>
+              <td>
+                <input type="password" id="password" name="password" autocomplete="new-password">
+                <span class="note">至少 6 位</span>
+                <span class="tip" id="tip-password"></span>
+              </td>
+            </tr>
+            <tr>
+              <th>确认密码：</th>
+              <td>
+                <input type="password" id="password2" name="password2" autocomplete="new-password">
+                <span class="tip" id="tip-password2"></span>
+              </td>
+            </tr>
+            <tr>
+              <th>验证码：</th>
+              <td>
+                <input type="text" id="captcha" name="captcha" maxlength="4" style="width:96px">
+                <span class="auth-cap" id="cap-img" title="点击换一张"></span>
+                <span class="tip" id="tip-captcha"></span>
+              </td>
+            </tr>
+            <tr>
+              <th></th>
+              <td><label><input type="checkbox" id="agree" checked> 我已阅读并同意《用户协议》《隐私条款》</label></td>
+            </tr>
+            <tr>
+              <th></th>
+              <td><button class="auth-btn" type="submit">注　册</button></td>
+            </tr>
+          </table>
+        </form>
+        <div class="auth-foot">已有账号？<a href="login.html">去登录</a></div>
+      </div>
+
+      <aside class="col-side">
+        <div class="sbox">
+          <div class="sbox-hd">注册说明</div>
+          <div class="sbox-bd">
+            <div>· 用户名注册后不可修改</div>
+            <div>· 请使用有效邮箱以便找回密码</div>
+            <div>· 请勿使用他人身份信息</div>
+            <div>· 本页为静态示例，数据仅保存在本机</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
